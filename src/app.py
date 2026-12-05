@@ -12,6 +12,10 @@ from pathlib import Path
 import requests
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, UnidentifiedImageError
+import json
+import numpy as np
+from embed import embed_images
+from match_embed import find_matches
 
 # Set up the website and Pokemon card API
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
@@ -103,9 +107,21 @@ def search_cards():
 
 
 def recognize_card(image):
-    # Use Kyle's model to compare the image with the cards in MongoDB
-    from recognition import recognize_card as match_card
-    return match_card(image)
+    query_emb = embed_images([image])[0]
+    
+    # Alex, db_embs is the same as db_embs in match_embed.py
+    # you have to read every embedding from the database, and put in a numpy matrix
+    # id recommend writing a function that does it, also delete this comment when you fill it in here 
+    matches = find_matches(query_emb, db_embs, k=1)
+
+    index, score = matches[0]
+    if score < 0.7:
+        return None
+
+    # so index will be the index of that card that is the highest match
+    # will need to switch from being an index to being the actual card 
+    # because identify() (below func) uses this function  
+    return card_ids[index]
 
 
 @app.post('/identify')
