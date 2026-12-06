@@ -20,8 +20,10 @@ def embed_images(images, batch_size=32):
 		#Load every image in this batch 
         loaded = []
         for item in batch:
+            # already image
             if isinstance(item, Image.Image):
                 loaded.append(item.convert("RGB"))
+            # file path
             else:
                 with Image.open(item) as im:
                     loaded.append(im.convert("RGB"))

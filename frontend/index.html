@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Info App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Card Info App</h1>
+    <p>Upload a Pokémon card to identify it and view its information.</p>
+
+    <div class="upload-section">
+        <h2>Upload Your Pokémon Card</h2>
+
+        <input type="file" id="cardUpload" accept="image/*">
+        <img id="cardPreview" alt="Card Preview">
+
+        <button id="identifyButton">Identify Card</button>
+        <p id="statusMessage"></p>
+    </div>
+
+    <div class="results-section">
+        <h2>Card Information</h2>
+
+        <p>
+            <span class="info-icon">🔴</span>
+            <strong>Pokemon Name:</strong>
+            <span id="pokemonName">Not identified</span>
+        </p>
+
+        <p>
+            <span class="info-icon">🃏</span>
+            <strong>Set:</strong>
+            <span id="cardSet">Not identified</span>
+        </p>
+
+        <p>
+            <span class="info-icon">#️⃣</span>
+            <strong>Card Number:</strong>
+            <span id="cardNumber">Not identified</span>
+        </p>
+
+        <p>
+            <span class="info-icon">⭐</span>
+            <strong>Rarity:</strong>
+            <span id="cardRarity">Not identified</span>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
