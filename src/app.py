@@ -111,39 +111,37 @@ def load_db_data():
     db = client["pokemon_db"]
     collection = db["cards"]
 
-    card_ids = []
+    card_docs = []
     embeddings = []
 
     for card in collection.find(
-        {"embedding": {"$exists": True}},
-        {"id": 1, "embedding": 1}
+        {"embedding": {"$exists": True}}
     ):
-        card_ids.append(card["id"])
+        card_docs.append(card)
         embeddings.append(card["embedding"])
 
     db_embs = np.array(embeddings, dtype=np.float32)
 
-    return card_ids, db_embs
+    return card_docs, db_embs
 
 
 def recognize_card(image):
     query_emb = embed_images([image])[0]
 
-    card_ids, db_embs = load_db_data()
+    card_docs, db_embs = load_db_data()
     
-    # Alex, db_embs is the same as db_embs in match_embed.py
-    # you have to read every embedding from the database, and put in a numpy matrix
-    # id recommend writing a function that does it, also delete this comment when you fill it in here 
     matches = find_matches(query_emb, db_embs, k=1)
 
     index, score = matches[0]
     if score < 0.7:
         return None
 
-    # so index will be the index of that card that is the highest match
-    # will need to switch from being an index to being the actual card 
-    # because identify() (below func) uses this function  
-    return card_ids[index]
+    card = card_docs[index]
+
+    card["similarity"] = float(score)
+
+
+    return card
 
 
 @app.post('/identify')
